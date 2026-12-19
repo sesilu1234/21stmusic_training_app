@@ -5,6 +5,7 @@ import GameChrome from "@/app/components/GameChrome";
 import { CheckCircle2, XCircle } from "lucide-react";
 import GameOverModal from "@/app/components/GameOverModal";
 import { useAbandono } from "@/app/components/useAbandono";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import Backdrop from "@/app/components/Backdrop";
 import type { TriviaQuestion } from "@/lib/trivia";
 
@@ -42,6 +43,7 @@ export default function TriviaGame({
   // Si se va a media partida, queda apuntada como abandonada. Lo que ve el
   // alumno no cambia: esto no pinta nada.
   useAbandono(results, gameOver);
+  useAnswerSound(results);
   const [isReviewing, setIsReviewing] = useState(false);
   const [showFeedback, setShowFeedback] = useState<null | "correct" | "wrong">(
     null,

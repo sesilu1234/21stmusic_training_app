@@ -7,6 +7,7 @@ import { intervalos_data } from "./intervalos_data";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import GameOverModal from "@/app/components/GameOverModal";
 import { useAbandono } from "@/app/components/useAbandono";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import LoadingBars from "@/app/components/LoadingBars";
 import Backdrop from "@/app/components/Backdrop";
 import HandToggle from "@/app/components/HandToggle";
@@ -47,6 +48,7 @@ export default function IntervalosGame() {
   // Si se va a media partida, queda apuntada como abandonada. Lo que ve el
   // alumno no cambia: esto no pinta nada.
   useAbandono(results, gameOver);
+  useAnswerSound(results);
   const [isReviewing, setIsReviewing] = useState(false);
 
   // Initialize Game on Client

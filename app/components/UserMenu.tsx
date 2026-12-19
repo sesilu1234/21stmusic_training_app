@@ -3,10 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileCheck2, LogIn, LogOut, Palette, Trophy, Users } from "lucide-react";
+import { FileCheck2, LogIn, LogOut, Palette, Settings, Trophy, Users } from "lucide-react";
 import BarsAvatar from "./BarsAvatar";
 import ThemeToggle from "./ThemeToggle";
-import HonorToggle, { prefetchHonorSetting } from "@/app/honor/HonorToggle";
 import { logout } from "@/app/actions";
 import { canSeeAlumnario, canSeeMuestrario, roleLabel } from "@/lib/roles";
 import { HONOR_ENABLED } from "@/lib/site";
@@ -45,12 +44,6 @@ export default function UserMenu({
     setLastPathname(pathname);
     setIsOpen(false);
   }
-
-  // El interruptor del cuadro se pide ya, con la página, y no al abrir el
-  // menú: así no salta un segundo después de abrirlo.
-  useEffect(() => {
-    if (displayName && HONOR_ENABLED) void prefetchHonorSetting(displayName);
-  }, [displayName]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -115,15 +108,18 @@ export default function UserMenu({
       {isOpen && (
         <div
           role="menu"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-56 overflow-hidden rounded-2xl border border-white/10 bg-slate-950/95 p-1.5 shadow-[0_18px_44px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+          // Gris pizarra un punto más claro que la barra de arriba, y no casi
+          // negro: así se separa de ella sin meter un color propio (el morado
+          // de la versión anterior chocaba con la foto, sobre todo en claro).
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-50 w-60 overflow-hidden rounded-2xl border border-white/15 bg-slate-800/90 p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl"
         >
-          <div className="flex items-center gap-2.5 px-2.5 pb-2.5 pt-2">
-            <span className="h-8 w-8 flex-shrink-0 overflow-hidden rounded-full">
+          <div className="flex items-center gap-3 px-2.5 pb-3 pt-2">
+            <span className="h-9 w-9 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-white/10">
               <BarsAvatar name={displayName} className="h-full w-full" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-[13px] font-bold leading-tight text-white">{displayName}</span>
-              <span className="block truncate text-[10px] leading-tight text-amber-300/80">
+              <span className="block truncate text-sm font-bold leading-tight text-white">{displayName}</span>
+              <span className="mt-0.5 block truncate text-[11px] leading-tight text-amber-300/90">
                 {role ? roleLabel(role) : "Alumno de la escuela"}
               </span>
             </span>
@@ -133,38 +129,35 @@ export default function UserMenu({
               roles. Aquí estaba "Mis notas": se quitó, porque unos apuntes
               guardados en la cuenta podían leerse como meterse en lo privado
               del alumno. */}
-          <MenuSection label="General">
-            <MenuLink href="/examenes" Icon={FileCheck2}>Exámenes</MenuLink>
+          <MenuSection>
+            <MenuLink href="/examenes" Icon={FileCheck2} pathname={pathname}>Exámenes</MenuLink>
+            {HONOR_ENABLED && (
+              <MenuLink href="/honor" Icon={Trophy} pathname={pathname}>Cuadro de honor</MenuLink>
+            )}
+            {/* Salir o no en el cuadro y el sonido de corrección van en
+                /ajustes: el menú se quedaba corto para tanto interruptor. */}
+            <MenuLink href="/ajustes" Icon={Settings} pathname={pathname}>Ajustes</MenuLink>
           </MenuSection>
-
-          {/* Salir o no en los rankings es un ajuste de la cuenta, así que va
-              aquí, junto al enlace, y no escondido al pie del cuadro. */}
-          {HONOR_ENABLED && (
-            <MenuSection label="Cuadro de honor">
-              <MenuLink href="/honor" Icon={Trophy}>Ver el cuadro</MenuLink>
-              <HonorToggle who={displayName} />
-            </MenuSection>
-          )}
 
           {(canSeeAlumnario(role) || canSeeMuestrario(role)) && (
             <MenuSection label="Profesorado">
               {canSeeAlumnario(role) && (
-                <MenuLink href="/alumnario" Icon={Users}>Alumnario</MenuLink>
+                <MenuLink href="/alumnario" Icon={Users} pathname={pathname}>Alumnario</MenuLink>
               )}
               {canSeeMuestrario(role) && (
-                <MenuLink href="/muestrario" Icon={Palette}>Muestrario</MenuLink>
+                <MenuLink href="/muestrario" Icon={Palette} pathname={pathname}>Muestrario</MenuLink>
               )}
             </MenuSection>
           )}
 
-          <div className="mt-1 flex items-center justify-between gap-2 border-t border-white/5 px-1 pt-1.5">
+          <div className="mt-0.5 flex items-center justify-between gap-2 border-t border-white/10 px-1 pt-1.5">
             <ThemeToggle compact />
             <form action={logout}>
               <button
                 type="submit"
-                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold text-white/45 transition hover:bg-rose-500/10 hover:text-rose-300"
+                className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/60 transition hover:bg-rose-500/15 hover:text-rose-200"
               >
-                <LogOut size={13} strokeWidth={1.75} />
+                <LogOut size={14} strokeWidth={1.9} />
                 Cerrar sesión
               </button>
             </form>
@@ -175,9 +168,9 @@ export default function UserMenu({
   );
 }
 
-const MenuSection = ({ label, children }: { label: string; children: React.ReactNode }) => (
-  <div className="border-t border-white/5 py-1.5">
-    <p className="px-2.5 pb-1 text-[9px] font-black uppercase tracking-[0.2em] text-white/25">{label}</p>
+const MenuSection = ({ label, children }: { label?: string; children: React.ReactNode }) => (
+  <div className="border-t border-white/10 py-1">
+    {label && <p className="px-2.5 pb-0.5 pt-1.5 text-[11px] font-semibold text-white/40">{label}</p>}
     {children}
   </div>
 );
@@ -185,18 +178,34 @@ const MenuSection = ({ label, children }: { label: string; children: React.React
 const MenuLink = ({
   href,
   Icon,
+  pathname,
   children,
 }: {
   href: string;
   Icon: React.ComponentType<{ size?: number; strokeWidth?: number; className?: string }>;
+  /** La página en la que se está: esa opción sale marcada. */
+  pathname: string;
   children: React.ReactNode;
-}) => (
-  <Link
-    href={href}
-    role="menuitem"
-    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white/60 transition hover:bg-white/5 hover:text-white"
-  >
-    <Icon size={14} strokeWidth={1.75} className="flex-shrink-0 text-white/35" />
-    {children}
-  </Link>
-);
+}) => {
+  const active = pathname === href || pathname.startsWith(`${href}/`);
+  return (
+    <Link
+      href={href}
+      role="menuitem"
+      aria-current={active ? "page" : undefined}
+      className={`group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
+        active ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/[0.07] hover:text-white"
+      }`}
+    >
+      <Icon
+        size={16}
+        strokeWidth={1.9}
+        className={`flex-shrink-0 transition-colors ${
+          active ? "text-amber-300" : "text-white/45 group-hover:text-amber-300"
+        }`}
+      />
+      <span className="flex-1">{children}</span>
+      {active && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-amber-300" />}
+    </Link>
+  );
+};

@@ -19,7 +19,7 @@ export default function HonorNotice({ name }: { name: string }) {
       <p className="text-sm leading-6 text-white/85">
         🏆 Sales en el <span className="font-bold text-white">cuadro de honor</span> como{" "}
         <span className="font-bold text-amber-200">{name}</span>, y en el ranking del reto diario. Si prefieres no
-        salir, quítalo en el menú de tu usuario (arriba a la derecha).
+        salir, quítalo en Ajustes (menú de tu usuario, arriba a la derecha).
       </p>
       <button
         type="button"
