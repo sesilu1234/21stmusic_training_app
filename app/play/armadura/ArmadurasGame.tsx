@@ -7,6 +7,7 @@ import { getArmaduras, type ArmaduraData, type Clave } from "./notes_images";
 import { CheckCircle2, XCircle, ArrowLeft, ArrowRight } from "lucide-react";
 import GameOverModal from "@/app/components/GameOverModal";
 import { useAbandono } from "@/app/components/useAbandono";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import Backdrop from "@/app/components/Backdrop";
 import { bemol } from "@/lib/bemol";
 
@@ -52,6 +53,7 @@ export default function ArmadurasGame({ claves }: { claves: Clave[] }) {
   // Si se va a media partida, queda apuntada como abandonada. Lo que ve el
   // alumno no cambia: esto no pinta nada.
   useAbandono(results, gameOver);
+  useAnswerSound(results);
   const [isReviewing, setIsReviewing] = useState(false);
   const [showFeedback, setShowFeedback] = useState<null | "correct" | "wrong">(
     null,

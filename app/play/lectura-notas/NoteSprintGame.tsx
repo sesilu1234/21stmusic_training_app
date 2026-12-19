@@ -6,6 +6,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Play, Timer } from "lucide-react"
 import ThemeLogoPill from "@/app/components/ThemeLogoPill";
 import Backdrop from "@/app/components/Backdrop";
 import GameOverModal from "@/app/components/GameOverModal";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import Staff, { type NoteState } from "@/app/components/Staff";
 import { staffPosition } from "@/lib/staff";
 import {
@@ -60,6 +61,8 @@ export default function NoteSprintGame({ level }: { level: NoteSprintLevel }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [runs, setRuns] = useState<SprintRun[]>([]);
   const [results, setResults] = useState<boolean[][]>([]);
+  // Una casilla por nota contestada, en orden: suena con cada nota que se lee.
+  useAnswerSound(results.flat());
   const [runIndex, setRunIndex] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   /** El tiempo final, si acabó las diez ristras antes del límite. */

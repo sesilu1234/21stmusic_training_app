@@ -13,6 +13,7 @@ import {
 import EarSoundPicker from "../EarSoundPicker";
 import GameOverModal from "@/app/components/GameOverModal";
 import { useAbandono } from "@/app/components/useAbandono";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import Backdrop from "@/app/components/Backdrop";
 import { distinctFromPrevious } from "@/lib/noRepeat";
 import { PRACTICE_NOTE, earButtonGridTwoRows, type EarIntervalSet } from "@/lib/earIntervals";
@@ -31,6 +32,7 @@ export default function IntervalosArmonicos({ level }: { level: EarIntervalSet }
   // alumno no cambia: esto no pinta nada.
   const savePath = "/play/oido/armonico";
   useAbandono(results, gameOver, savePath, !level.custom);
+  useAnswerSound(results);
   const [isMounted, setIsMounted]     = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
   const [solutionStep, setSolutionStep] = useState<number | null>(null);

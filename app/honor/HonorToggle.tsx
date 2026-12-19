@@ -4,7 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { getHonorSetting, toggleHonor } from "./actions";
 
 /**
- * "Salir en el cuadro de honor", en el menú de usuario.
+ * "Salir en el cuadro de honor", en la página de Ajustes (/ajustes).
  *
  * El menú se pinta en todas las páginas y no trae este dato de serie. Antes se
  * preguntaba al abrir el menú, y el interruptor saltaba un segundo después de
@@ -35,7 +35,11 @@ export const prefetchHonorSetting = (who: string) => {
   return request;
 };
 
-export default function HonorToggle({ who }: { who: string }) {
+/**
+ * El estado del interruptor y cómo cambiarlo, sin pintar nada: la página de
+ * Ajustes lo dibuja a su manera.
+ */
+export function useHonorSetting(who: string) {
   const [on, setOn] = useState<boolean | null>(owner === who ? cached : null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -66,6 +70,12 @@ export default function HonorToggle({ who }: { who: string }) {
       }
     });
   };
+
+  return { on, change, pending, error };
+}
+
+export default function HonorToggle({ who }: { who: string }) {
+  const { on, change, pending, error } = useHonorSetting(who);
 
   return (
     <div>

@@ -2,6 +2,7 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useAbandono } from "./useAbandono";
+import { useAnswerSound } from "./useAnswerSound";
 
 /**
  * Pie de partida de los modos que van pregunta a pregunta: las casillas
@@ -73,6 +74,7 @@ export default function RoundFooter({
   // `liveStep === -1` es "ya no queda ninguna por contestar", o sea partida
   // terminada: de esa se encarga GameOverModal y aquí no se avisa de nada.
   useAbandono(results, liveStep === -1);
+  useAnswerSound(results);
 
   const canGo = (index: number) =>
     index >= 0 && index <= lastReachable && index !== step;

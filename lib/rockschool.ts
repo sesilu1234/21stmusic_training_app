@@ -271,7 +271,7 @@ const RAW: RawExercise[] = [
     image: "p03_04_Im13_pattern2.png",
     bpm: 80,
     figure: "corchea",
-    notes: "A3 C#4 E4 A4 G#4 E4 A3 C#4 E4 A4 G#4 E4 A3",
+    notes: "A3 C#4 E4 A4 G#4 E4 D4 B3 A3 C#4 E4 A4 G#4 E4 D4 B3 A3",
   },
   {
     slug: "grade4-major-6th",

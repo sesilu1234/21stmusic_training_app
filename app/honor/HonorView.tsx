@@ -451,7 +451,7 @@ export default function HonorView({
           <SectionTitle aside={mine && <p className="text-xs text-white/50">{mine}</p>}>Medallas</SectionTitle>
           <MedalBoard board={board} />
           <p className="mt-3 text-xs leading-5 text-white/40">
-            Una medalla por cada nivel acabado sin fallos en partida larga. Sales con tu nombre; puedes quitarte desde
+            Una medalla por cada nivel acabado sin fallos en partida larga. Sales con tu nombre; puedes quitarte en Ajustes, desde
             tu menú de usuario.
           </p>
         </section>

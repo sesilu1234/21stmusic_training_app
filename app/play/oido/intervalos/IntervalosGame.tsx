@@ -16,6 +16,7 @@ import EarSoundPicker from "../EarSoundPicker";
 import { LetRingToggle, useLetRing } from "../LetRing";
 import GameOverModal from "@/app/components/GameOverModal";
 import { useAbandono } from "@/app/components/useAbandono";
+import { useAnswerSound } from "@/app/components/useAnswerSound";
 import Backdrop from "@/app/components/Backdrop";
 import { distinctFromPrevious } from "@/lib/noRepeat";
 import { PRACTICE_NOTE, earButtonGrid, type EarIntervalSet } from "@/lib/earIntervals";
@@ -35,6 +36,7 @@ export default function IntervalosAuditivos({ level }: { level: EarIntervalSet }
   // alumno no cambia: esto no pinta nada.
   const savePath = "/play/oido/intervalos";
   useAbandono(results, gameOver, savePath, !level.custom);
+  useAnswerSound(results);
   const [isMounted, setIsMounted]     = useState(false);
   const [isReviewing, setIsReviewing] = useState(false);
   const [solutionStep, setSolutionStep] = useState<number | null>(null);
